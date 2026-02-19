@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Sacramento&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
     <title>Our Wedding</title>
     <style>
 
@@ -198,7 +199,7 @@
         <div class="halsatu">
             <br><br><br><br><br>
             <p>Dear</p>
-            <p></p>
+            <p id="guestName" style="font-weight:bold; font-size:20px;">Tamu Undangan</p>
             <button type="button" class="btn btn-secondary" onclick="openInvitation()">Buka Undangan</button>
         </div>
     </section>
@@ -207,7 +208,7 @@
         <div class="container">
             <h2>THE WEDDING OF</h2>
             <h1>Wawan & Siska</h1>
-            <p>JUMAT, 17 APRIL 2026</p>
+            <p>JUMAT, 29 NOVEMBER 2026</p>
             
              <!-- Wedding image -->
              <img src="siska.jpeg" alt="Wedding Invitation" class="image">
@@ -262,7 +263,7 @@
              <div class="event-card">
                  <h2>AKAD NIKAH</h2>
                  <div class="event-details">
-                     <div><i class="fas fa-calendar-alt"></i>JUMAT, 17 APRIL 2026</div>
+                     <div><i class="fas fa-calendar-alt"></i> JUMAT, 29 NOVEMBER 2026</div>
                      <div><i class="fas fa-clock"></i> 09.00 sd Selesai WIB</div>
                      <div><i class="fas fa-map-marker-alt"></i> Grand Surya Hotel Kediri</div>
                  </div>
@@ -273,7 +274,7 @@
              <div class="event-card">
                  <h2>ACARA RESEPSI</h2>
                  <div class="event-details">
-                     <div><i class="fas fa-calendar-alt"></i>JUMAT, 17 APRIL 2026</div>
+                     <div><i class="fas fa-calendar-alt"></i> JUMAT, 29 NOVEMBER 2026</div>
                      <div><i class="fas fa-clock"></i> 09.00 sd Selesai WIB</div>
                      <div><i class="fas fa-map-marker-alt"></i> Grand Surya Hotel Kediri</div>
                  </div>
@@ -300,7 +301,7 @@
 
      <!-- Countdown timer script -->
      <script>
-         const countdownDate = new Date("2026-04-17T09:00:00.000Z").getTime();
+         const countdownDate = new Date("2026-11-29T09:00:00.000Z").getTime();
          const countdownInterval = setInterval(function() {
              const now = new Date().getTime();
              const timeDiff = countdownDate - now;
@@ -331,6 +332,23 @@ const supabaseUrl = "https://akuvonntuqdokwmwrmde.supabase.co";
 const supabaseKey = "sb_publishable_zHE7DrwYiweHWyU-CxtsJQ_gMJv7m3Q";
 
 const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    // =============================
+    // 1️⃣ Ambil Nama Tamu dari URL
+    // =============================
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("to");
+    const guestElement = document.getElementById("guestName");
+
+    if (guestElement) {
+        guestElement.innerText = name 
+            ? decodeURIComponent(name).replace(/\b\w/g, c => c.toUpperCase())
+            : "Tamu Undangan";
+    }
+
+});
 
 function openInvitation() {
 
